@@ -1,10 +1,12 @@
 @use '../../styles/vars.scss' as clr;
+@use '../../styles/vars.scss' as fnt;
 @use '../../styles/vars.scss' as fntw;
 
 .header{
     position: relative;
     
     padding: 77px 318px;
+
 
     background-image: url('../../assets/img/Header/headerBg.png');
     background-repeat: no-repeat;
@@ -16,13 +18,15 @@
         content: '';
         position: absolute;
 
-        top: 35%;
+        top: 30%;
         left: 0%;
 
         width: 100%;
         height: 1px;
 
         background-color: clr.$main-color;
+
+      
 
     }
 
@@ -58,4 +62,73 @@
         white-space: nowrap;
 
     }
+
+    &__wrapper{
+        padding:95px 118px;
+    }
+
+    &--title{
+        margin-bottom: 30px ;
+    }
+
+    &__descr{
+
+        color: clr.$accent-color;
+
+        font-family: fnt.$accent-font;
+        font-size: 20px;
+        font-weight: 400;
+
+        margin-bottom: 26px;
+
+    }
+
+    &__subtitle{
+
+        color: clr.$accent-color;
+
+        font-family: fnt.$accent-font;
+        font-weight: 400;
+
+        margin-bottom: 13px;
+
+
+
+    }
+
+    &__service{
+        position: relative;
+         color: clr.$accent-color;
+
+        font-family: fnt.$accent-font;
+        font-size: 14px;
+        font-weight: 400;
+
+        margin-bottom: 9px ;
+        
+
+        &:last-of-type{
+            margin-bottom: 0px;
+        }
+
+        &::before{
+            content: '';
+            position: absolute;
+
+            top:22%;
+            left: -3%;
+
+            width: 10px;
+            height: 10px;
+
+            background-color: #1e0aff6e;
+
+
+
+            border-radius: 50px;
+
+
+        }
+    }
+    
 }

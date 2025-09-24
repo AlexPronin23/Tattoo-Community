@@ -26,6 +26,44 @@ const Header = () => {
 
             </div>
 
+           <div className="header__content">
+
+            <div className="container container--sm">
+
+                <div className="header__wrapper">
+
+                <h1 className="title header--title">Вступай в клуб <br /> единомышленников</h1>
+
+                <p className="header__descr">Добро пожаловать в дружное пространство для <br /> обмена идеями, поддержкой и совместных проектов <br /> — участвуй, вдохновляй и находи своих людей.</p>
+
+                <h3 className="header__subtitle">Что мы предоставляем:</h3>
+
+                <div className="header__services">
+
+                <ul>
+
+                    <li className="header__service">Общение и обмен опытом </li>
+
+                    <li className="header__service">Оказания услуг</li>
+
+                    <li className="header__service">Продвижение своего бренда</li>
+
+
+                </ul>
+                
+                </div>
+
+              
+
+                </div>
+
+
+             
+
+            </div>
+
+           </div>
+
         </header>
      );
 }

@@ -1,9 +1,11 @@
 @use './vars.scss' as fnt;
+@use './vars.scss' as clr;
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Jura:wght@300..700&display=swap');
 
 
 body{
     font-family: fnt.$main-font;
+    color: clr.$main-color;
 }
 
 .container{
@@ -12,8 +14,15 @@ body{
     padding: 0 15px;
 
     &-sm{
-    max-width: 750px;
+    max-width: 780px;
     margin: 0 auto;
     padding: 0 15px;  
     }
+}
+
+.title{
+
+    font-size: 60px;
+    font-weight: 700;
+
 }
