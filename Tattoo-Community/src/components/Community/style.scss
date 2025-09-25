@@ -1,0 +1,48 @@
+@use '../../styles/vars.scss' as clr;
+@use '../../styles/vars.scss' as fnt;
+
+.community{
+    padding: 136px;
+
+    background-image: url('../../assets/img/Main/Community/communityBg.png');
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    height: 100vh;
+
+
+    &__title{
+
+        margin-bottom: 79px;
+
+    }
+
+    &__question{
+
+        color: clr.$main-color;
+
+        font-size: 30px;
+        font-weight: 600;
+
+        margin-bottom:28px ;
+
+    }
+
+    &__anwser{
+
+        font-family: fnt.$accent-font;
+        color: clr.$accent-color;
+
+        font-weight: 400;
+
+        margin-bottom: 28px;
+
+        &:last-of-type{
+            margin-bottom: 51px;
+        }
+    }
+
+
+
+}
