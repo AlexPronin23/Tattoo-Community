@@ -1,0 +1,49 @@
+@use './../../styles/vars.scss' as clr;
+@use './../../styles/vars.scss' as fnt;
+
+.tattoo__card{
+
+    border-radius: 0px;
+    width: 492px;
+    padding: 0px;
+
+  &-content{
+    text-align: center;
+  }
+
+  &-picture{
+
+    margin-bottom: 38px;
+    }
+
+    &-name{
+
+    color: clr.$black;
+
+    font-size: 25px;
+    font-weight: 500;
+
+    margin-bottom: 37px;
+
+    }
+
+    &-salon{
+        color: clr.$black;
+
+        font-weight: 400;
+
+        margin-bottom: 22px;
+    }
+
+    &-style{
+
+        color: clr.$accent-color;
+
+        font-family: fnt.$accent-font ;
+        font-weight: 400;
+
+        text-decoration: underline;
+
+        margin-bottom: 87px;
+    }
+}
