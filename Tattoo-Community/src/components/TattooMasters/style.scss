@@ -5,12 +5,47 @@
 
     background-color: clr.$black;
     
-    padding: 120px 102px ;
+    padding: 120px 105px ;
 
 
     &__title{
         text-align: center;
         margin-bottom: 69px;
+    }
+
+    &__tabs{
+        text-align: center;
+        margin-bottom: 50px;
+
+    }
+
+    &__color-style{
+
+        text-align: center;
+
+        color: clr.$accent-color;
+
+        font-family: fnt.$accent-font;
+        font-size: 35px;
+        font-weight: 600;
+
+        margin-bottom: 30px;
+    }
+
+    .button__tabs{
+
+        margin-right: 20px;
+       
+        
+        &:last-of-type{
+            margin-right: 0px;
+        }
+    }
+
+    &__card{
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        gap: 50px;
     }
 
 }

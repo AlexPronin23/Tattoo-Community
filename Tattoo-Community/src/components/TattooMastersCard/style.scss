@@ -35,6 +35,14 @@
         margin-bottom: 22px;
     }
 
+    &-color{
+         color: clr.$black;
+
+        font-family: fnt.$accent-font ;
+        font-weight: 400;
+        margin-bottom: 22px;
+    }
+
     &-style{
 
         color: clr.$accent-color;

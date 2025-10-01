@@ -47,4 +47,10 @@ body{
 
     border-radius: 50px;
 
+     transition: opacity .5s ease-in-out;
+
+        &:hover{
+            opacity: .5;
+        }
+
 }
