@@ -1,0 +1,27 @@
+@use '../../styles//vars.scss' as fnt;
+@use '../../styles//vars.scss' as clr;
+.footer{
+
+    padding: 50px 263px;
+    background-color: rgba(0,0,0,.5) ;
+
+
+    &__content{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__phone{
+
+        color: clr.$main-color;
+
+        font-family: fnt.$accent-font;
+        font-size: 18px;
+        font-weight: 400;
+
+        white-space: nowrap;
+
+    }
+
+}
