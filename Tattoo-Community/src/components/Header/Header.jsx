@@ -1,7 +1,13 @@
 import './style.scss'
 import avatar from '../../assets/icon/Header/Avatar.svg'
 import Nav from '../Nav/Nav';
+import Modal from '../Modal/Modal';
+import { useState } from 'react';
 const Header = () => {
+
+   const [open,setOpen] = useState(false)
+
+ 
     return ( 
 
         <header className="header">
@@ -17,12 +23,18 @@ const Header = () => {
                     </nav>
 
                 <div className="header__avatar">
-                    <button>
+                    <button onClick={() => setOpen(true)}>
                         <img src={avatar} alt="" />
                     </button>
                 </div>
 
                 </div>
+
+            </div>
+
+            <div className={` modal ${open ? "open" : ''} `}>
+
+                <Modal closeModal = {() => setOpen(false)} />
 
             </div>
 

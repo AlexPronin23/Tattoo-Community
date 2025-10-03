@@ -1,0 +1,135 @@
+@use './../../styles/vars.scss' as clr;
+@use './../../styles/vars.scss' as fnt;
+
+.modal__content{
+    width: 600px ;
+
+    background-color:clr.$main-color ;
+
+    padding: 50px 41px 122px ;
+
+    position: relative;
+
+    
+
+
+  
+
+    .form__title{
+            color: clr.$black;
+
+            text-align: center;
+
+            margin-bottom: 100px;
+
+            position: relative;
+
+            &::after{
+                content: '';
+                position: absolute;
+
+                top: 150%;
+                left: -11%;
+
+                width: 119%;
+                height: 1px;
+
+                background-color: clr.$black;
+            }
+
+
+        }
+
+    .form__logIn{
+
+        // display: flex;
+        // flex-direction: column;
+
+        .form__content{
+            display: flex;
+            flex-direction: column;
+            gap: 31px;
+            margin-bottom: 20px ;
+        }
+
+        .form__field{
+            display: flex;
+            align-items: center;
+            
+        }
+
+
+    
+        .label{
+
+            font-family: fnt.$accent-font;
+
+            color: clr.$black;
+
+            font-weight: 400;
+
+            margin-right: 15px;
+
+              display: block;
+        }
+
+        .input{
+
+            width: 251px;
+
+            background-color: clr.$main-color;
+            color: clr.$black;
+
+            border: 1px #D9D9D9 solid;
+
+            border-radius: 8px ;
+
+            padding: 12px 16px;
+
+    
+        }
+
+        .form__buttons{
+
+           display: flex;
+            flex-direction: column;
+            align-items: center; // Центрируем элементы по горизонтали
+            gap: 10px; // Отступ между кнопками
+
+       
+
+        }
+
+        .form__button{
+
+            width: auto;
+            min-width: 88px;
+            
+            
+         
+        }
+
+        .form__signIn{
+            
+            color: clr.$black;
+            
+            font-size: 10px;
+            font-weight: 400;
+
+            // margin-bottom: 122px;
+
+           
+        }
+
+    }
+
+    .form__close{
+
+        position: absolute;
+        left: 90%;
+        top: 5%;
+
+    }
+
+
+}
