@@ -1,55 +1,17 @@
 @use './../../styles/vars.scss' as clr;
 @use './../../styles/vars.scss' as fnt;
 
-.modal__content{
-    width: 600px ;
 
-    background-color:clr.$main-color ;
-
-    padding: 50px 41px 122px ;
-
-    position: relative;
-
-    
-
-
-  
-
-    .form__title{
-            color: clr.$black;
-
-            text-align: center;
-
-            margin-bottom: 100px;
-
-            position: relative;
-
-            &::after{
-                content: '';
-                position: absolute;
-
-                top: 150%;
-                left: -11%;
-
-                width: 119%;
-                height: 1px;
-
-                background-color: clr.$black;
-            }
-
-
-        }
-
-    .form__logIn{
-
-        // display: flex;
-        // flex-direction: column;
-
-        .form__content{
+// Common styles
+   .form__content{
             display: flex;
             flex-direction: column;
             gap: 31px;
             margin-bottom: 20px ;
+
+            &-signIn{
+                margin-bottom: 60px;
+            }
         }
 
         .form__field{
@@ -71,6 +33,8 @@
             margin-right: 15px;
 
               display: block;
+
+              cursor: none;
         }
 
         .input{
@@ -89,7 +53,57 @@
     
         }
 
-        .form__buttons{
+        .select{
+
+            width: 251px;
+
+            background-color: clr.$main-color;
+            color: clr.$black;
+
+            border: 1px #D9D9D9 solid;
+
+            border-radius: 8px ;
+
+            padding: 12px 16px;
+
+        }
+
+        .input-checkbox{
+            margin-right: 10px ;
+            
+        }
+
+        .label-checkbox{
+
+            color: clr.$black;
+
+            font-family: fnt.$accent-font;
+            font-weight: 400;
+
+            margin-right: 9px;
+            position: relative;
+            
+            &::after{
+
+                content: '';
+                position: absolute;
+
+                left: 90%;
+                top: 50%;
+
+                width: 30px;
+                height: 1px;
+
+                background-color: clr.$black;
+
+                transform:rotate(90deg);
+
+            }
+
+        }
+
+
+              .form__buttons{
 
            display: flex;
             flex-direction: column;
@@ -104,12 +118,14 @@
 
             width: auto;
             min-width: 88px;
+
+            margin-bottom: 20px ;
             
             
          
         }
 
-        .form__signIn{
+        .form__redirect{
             
             color: clr.$black;
             
@@ -121,6 +137,55 @@
            
         }
 
+
+// Form for log in
+
+.modal__content{
+    width: 600px ;
+
+    background-color:clr.$main-color ;
+
+    padding: 50px 41px 122px ;
+
+    position: relative;
+
+}
+
+    
+
+
+    .form__title-logIn{
+            color: clr.$black;
+
+            text-align: center;
+
+            margin-bottom: 100px;
+
+            position: relative;
+
+            // &::after{
+            //     content: '';
+            //     position: absolute;
+
+            //     top: 150%;
+            //     left: -11%;
+
+            //     width: 119%;
+            //     height: 1px;
+
+            //     background-color: clr.$black;
+            // }
+
+
+        }
+
+    .form__logIn{
+
+        // display: flex;
+        // flex-direction: column;
+
+    
+
     }
 
     .form__close{
@@ -131,5 +196,179 @@
 
     }
 
+// ------------------------------------------------------------
+
+// Form of sign in for tattoo masters
+
+
+  .modal__content__large{
+
+      position: relative;
+
+    width: 700px ;
+
+    background-color:clr.$main-color ;
+
+    padding: 52px 59px 61px ;
+
+    max-height: 100vh;
+    overflow-y: auto;
+
+    
+    &::after{
+
+        content: '';
+        position: absolute;
+
+        top: 39%;
+        left: 0%;
+
+        width: 100%;
+        height: 1px;
+
+        background-color: clr.$black;
+    }
+
+     &::-webkit-scrollbar {
+        width: 6px;
+    }
+    
+    &::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 3px;
+    }
+
+   
+        
+    }
+
+.form--title-signIn{
+
+
+
+    color: clr.$black;
+    text-align: center;
+
+    margin-bottom: 55px;
+
 
 }
+
+
+.form__tabs{
+
+
+    text-align: center;
+    margin-bottom: 117px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+
+
+
+    
+}
+
+.form__tab{
+
+    position: relative;
+
+    color: clr.$black;
+
+    font-family: fnt.$accent-font;
+    font-size: 20px;
+    font-weight: 400;
+
+
+
+
+    &::after{
+
+        content: '';
+        position: absolute;
+
+        top: 150%;
+        left: 0%;
+
+        width: 100%;
+        height: 1px;
+
+        background-color: clr.$black;
+
+    }
+
+    &:hover{
+        opacity: .5;
+    }
+
+}
+
+.form__tab.active{
+    color: clr.$button-color;
+
+    &::after{
+
+        background-color: clr.$button-color;
+
+    }
+
+    &:hover{
+        opacity: 1;
+    }
+}
+
+
+// .form__signIn{
+//     margin-bottom: 60px;
+// }
+
+.form__checkbox{
+    display: flex;
+    gap: 10px;
+    white-space: nowrap;
+    flex-wrap: wrap;
+}
+
+.form__portfolio--title{
+
+    text-align: center;
+
+    color: clr.$black;
+    margin-bottom: 50px ;
+
+}
+
+.form__portfolio-buttons {
+
+    display: flex;
+    gap: 50px;
+    justify-content: center;
+    
+}
+
+.portfolio-upload-btn {
+    position: relative;
+    cursor: pointer;
+
+    &:hover {
+        border-color: clr.$black;
+    }
+
+    img {
+        width: 50px;
+        height: 50px;
+    }
+}
+
+.portfolio-input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+
