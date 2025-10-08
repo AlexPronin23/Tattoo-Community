@@ -17,11 +17,6 @@ const TattooMastersCard = ({src,name,salon,color,style}) => {
 
                 <p className="tattoo__card-style">{style}</p>
                 
-
-
-
-
-
             </div>
 
         </div>

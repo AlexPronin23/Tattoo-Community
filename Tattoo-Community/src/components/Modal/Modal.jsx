@@ -1,7 +1,6 @@
 import './style.scss'
 import { useState } from 'react';
-import FormLogIn from '../FormLogIn/FormLogIn';
-import FormSignIn from '../FormSignIn/FormSignIn';
+import { FormLogIn,FormSignIn } from '../Form/Form';
 
 const Modal = ({closeModal}) => {
     const [currentForm, setCurrentForm] = useState('login'); 

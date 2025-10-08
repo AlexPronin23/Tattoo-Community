@@ -1,6 +1,7 @@
 import TattooMastersCard from '../TattooMastersCard/TattooMastersCard';
 import './style.scss'
 import pic1 from '../../assets/img/Main/TattooMasters/pic1.png'
+import  { ButtonTabs } from '../Buttons/Buttons';
 const TattooMasters = () => {
     return ( 
         <section className="tattoo-masters">
@@ -17,11 +18,12 @@ const TattooMasters = () => {
 
             <div className="tattoo-masters__tabs">
 
-                <button  className="button button__tabs" data-tabs-color = 'black'>Показать всех</button>
-                <button  className="button button__tabs" data-tabs-color = 'black'>Черный</button>
-                <button className="button button__tabs" data-tabs-color = 'colerful'>Разноцветный</button>
 
+                <ButtonTabs name =" Показать всех" dataTab = 'all'/>
+                <ButtonTabs name =" Черный" dataTab = 'black'/>
+                <ButtonTabs name =" Разноцветный" dataTab = 'colorful'/>
 
+    
             </div>
 
             <div className="tattoo-masters__card">

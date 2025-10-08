@@ -1,5 +1,7 @@
+import { useRef } from 'react';
 import headerLogo from '../../assets/icon/Header/Tattoo Community.svg'
 const Nav = () => {
+
     return ( 
 
         <ul className="header__list">

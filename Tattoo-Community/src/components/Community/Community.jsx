@@ -1,3 +1,5 @@
+
+import { Button } from '../Buttons/Buttons';
 import './style.scss'
 const Community = () => {
     return ( 
@@ -15,7 +17,7 @@ const Community = () => {
                 <p className="community__anwser">Мастерам любого уровня и похожим специалистам — <br /> ученикам, арт-директорам, владельцам студий и <br /> поставщикам материалов.</p>
 
 
-                <button className="button">Присоединяйся </button>
+                <Button name = 'Присоединяйся'/>
                 
                 </div>
 

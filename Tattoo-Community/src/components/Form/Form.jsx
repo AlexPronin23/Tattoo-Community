@@ -1,6 +1,148 @@
+import '../Modal/style.scss';
+import close from '../../assets/icon/Header/close.svg'
 import addButton from './../../assets/icon/Header/add button.svg'
+import { useState } from 'react';
+import { ButtonForm } from '../Buttons/Buttons';
 
-const FormForTattooMasters = () => {
+
+export const FormLogIn = ({switchToSignIn ,closeModal}) => {
+    return ( 
+        
+      <div className="modal__content">
+
+         <h1 className="title form__title-logIn">Войти</h1>
+
+
+                <form className='form__logIn'>
+
+                        <div className="form__content">
+
+                            <div className="form__field">
+                                 <label className='label' htmlFor="email">Email: </label>
+                         <input 
+                        className='input' 
+                         type="email" 
+                         id="emailLogIn"
+                          placeholder="email"
+                            />
+
+                            </div>
+
+                            <div className="form__field">
+                                
+                        <label className='label' htmlFor="password">Пароль: </label>
+                    <input 
+                        className='input' 
+                         type="passwordLogIn" 
+                            id="password"
+                        placeholder="password"
+          />
+                            </div>
+
+                        </div>
+
+                          <div className="form__buttons">
+
+                            <ButtonForm name = 'Войти'/>
+
+                        {/* <button className='button form__button'>Войти</button> */}
+
+                        <button onClick={ switchToSignIn} className='form__redirect'>Еще нет аккаунта?</button>
+
+                    
+                            </div>
+
+                        <button type='button' onClick={closeModal} className='form__close'>
+                            <img src={close} alt="Close" />
+                        </button>
+
+                        </form>
+
+      </div>
+
+        
+        
+        
+
+                
+
+     );
+}
+
+
+export const FormSignIn = ({ switchToLogIn, closeModal }) => {
+
+    const[activeTab,setActiveTab] = useState('tattooMasters')
+
+    const handleTab = (tab) => {
+
+        setActiveTab(tab)
+
+    } 
+    
+
+    return (
+        <div className="modal__content__large">
+            <h1 className="title form--title-signIn">Регистрация</h1>
+
+            <div className="form__content">
+                <div className="form__tabs">
+                    <button
+                         onClick={() => handleTab('tattooMasters')}
+                        className= {`form__tab ${activeTab == 'tattooMasters' ? 'active' : ''}`}
+                    >
+                        Тату мастер
+                    </button>
+
+                    <button
+                   
+                      onClick={() => handleTab('users')}
+                        className= {`form__tab ${activeTab == 'users' ? 'active' : ''}`}
+                    >
+                        Пользователь
+                    </button>
+                </div>
+
+
+                <div className="forms">
+                    {
+                        activeTab === 'tattooMasters' ? (
+                            <FormForTattooMasters/>
+                        ) :
+                            (
+                                <FormForUsers/>
+                            )
+                    }
+                </div>
+
+                <div className="form__buttons">
+
+                   <ButtonForm name = 'Зарегистрироваться'/>
+
+                    <button 
+                        onClick={switchToLogIn} 
+                        className='form__redirect'
+                    >
+                        Уже есть аккаунт?
+                    </button>
+                </div>
+            </div>
+
+            <button 
+                type='button' 
+                onClick={closeModal} 
+                className='form__close'
+            >
+                <img src={close} alt="Close" />
+            </button>
+        </div>
+    );
+};
+
+
+
+
+export const FormForTattooMasters = () => {
     return ( 
 
          <form  className="form__signIn">
@@ -81,9 +223,6 @@ const FormForTattooMasters = () => {
                                      <input className='input-checkbox' type="checkbox" id='checbox3' />
                                     <label className='label-checkbox' htmlFor="checkbox1">Олд-скул</label>
         
-        
-                                    
-        
                                 </div>
                                     </div>
         
@@ -137,4 +276,51 @@ const FormForTattooMasters = () => {
     );
 }
  
-export default FormForTattooMasters;
+
+export const FormForUsers = () => {
+    return ( 
+        <form  className="form__sign">
+
+              <div className="form__content form__content-signIn">
+        
+                               <div className="form__field">
+                                         <label className='label' htmlFor="name">Имя: </label>
+                                 <input 
+                                className='input' 
+                                 type="text" 
+                                 id="name"
+                                  placeholder="value"
+                                    />
+        
+                                    </div>
+        
+                                    <div className="form__field">
+                                        
+                                <label className='label' htmlFor="password">Пароль: </label>
+                            <input 
+                                className='input' 
+                                 type="password" 
+                                    id="passwordSignIn"
+                                placeholder="password"
+                  />
+                                    </div>
+        
+                                        <div className="form__field">
+                                        
+                                <label className='label' htmlFor="email">Email: </label>
+                            <input 
+                                className='input' 
+                                 type="email" 
+                                    id="emailSignIn"
+                                placeholder="email"
+                  />
+                                    </div>
+
+        </div>
+
+        </form>
+     );
+}
+ 
+
+ 
