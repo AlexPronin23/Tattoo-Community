@@ -1,13 +1,31 @@
 import './style.scss'
 import avatar from '../../assets/icon/Header/Avatar.svg'
+import burgerMenu from '../../assets/icon/Header/Burger menu.svg'
+import headerLogo from '../../assets/icon/Header/Tattoo Community.svg'
+
 import Nav from '../Nav/Nav';
 import Modal from '../Modal/Modal';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 const Header = () => {
 
+//    const[isMobile,setMobile] = useState(false) 
    const [open,setOpen] = useState(false)
 
  
+//    useEffect(() => {
+
+//     const checkResize = () => {
+//         setMobile(window.innerWidth <= 500)
+//     }
+
+//     checkResize()
+
+//     window.addEventListener('resize', checkResize)
+
+//     return () => window.removeEventListener('resize', checkResize)
+
+//    })
+
     return ( 
 
         <header className="header">
@@ -15,10 +33,23 @@ const Header = () => {
             <div className="container">
 
                 <div className="header__inner">
+                    
+
+                     <button className='header__burger'>
+                        <img src={burgerMenu} alt="Burger menu" />
+                    </button>
+
+                    <a href="#" className="header__logo">
+                        <img src={headerLogo} alt="Mobile header logo" />
+                    </a>
+
+                
+
 
                     <nav className="header__nav">
 
                     <Nav/>
+
 
                     </nav>
 
@@ -40,7 +71,7 @@ const Header = () => {
 
            <div className="header__content">
 
-            <div className="container container--sm">
+            <div className="container container-sm">
 
                 <div className="header__wrapper">
 
@@ -65,12 +96,8 @@ const Header = () => {
                 
                 </div>
 
-              
 
                 </div>
-
-
-             
 
             </div>
 

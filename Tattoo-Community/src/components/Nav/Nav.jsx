@@ -1,4 +1,3 @@
-import { useRef } from 'react';
 import headerLogo from '../../assets/icon/Header/Tattoo Community.svg'
 const Nav = () => {
 
@@ -23,7 +22,7 @@ const Nav = () => {
 
             <li className="header__items">
 
-                <a href="" className="header__item">
+                <a href="" className="header__item header__item-img">
                     <img src={headerLogo} alt="" />
                 </a>
 

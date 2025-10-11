@@ -2,6 +2,8 @@
 @use '../../styles/vars.scss' as fnt;
 @use '../../styles/vars.scss' as fntw;
 
+// Desktop version
+
 .header{
     position: relative;
     
@@ -40,6 +42,14 @@
         
     }
 
+    &__logo{
+   display: none;
+    }
+
+    &__burger{
+        display: none;
+    }
+
 
     &__list{
         display: flex;
@@ -63,6 +73,7 @@
 
     }
 
+    
     &__wrapper{
         padding:95px 118px;
     }
@@ -161,5 +172,138 @@
         visibility: visible;
 
     }
-    
+
+
+
+
+
+   
+
+}
+
+@media (max-width: 500px) {
+    body{
+        overflow-x: hidden;
+    }
+
+    .header{
+        padding: 0;
+        background-image: none;
+        background-color: clr.$black;
+        height: auto;
+
+        &::after{
+            top: 23%;
+        }
+
+        &__inner{
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 100px;
+            align-items: center;
+            padding: 28px 31px;
+            min-height: 100px;
+        }
+
+        &__logo{
+            display: block;
+            justify-self: center; // Центрируем логотип в своей ячейке
+            min-width: 0; // Разрешаем сжатие только до минимального размера
+            
+            img {
+                width: auto; // Сохраняем пропорции
+                // height: 40px; // Фиксированная высота
+                max-width: 200px; // Максимальная ширина (настройте под ваш логотип)
+                min-width: 120px; // Минимальная ширина (настройте под ваш логотип)
+                object-fit: contain; // Сохраняем пропорции
+                display: block;
+            }
+        }
+
+        &__burger{
+            display: block;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+            justify-self: start; // Выравниваем бургер по левому краю
+            
+            // img {
+            //     width: 24px;
+            //     height: 24px;
+            //     min-width: 24px; // Фиксированный размер
+            //     flex-shrink: 0; // Запрещаем сжатие
+            // }
+        }
+
+        &__nav{
+            display: none;
+        }
+
+        // &__avatar{
+        //     justify-self: end; // Выравниваем аватар по правому краю
+            
+        //     button {
+        //         img {
+        //             width: 35px;
+        //             height: 35px;
+        //             min-width: 35px; // Фиксированный размер
+        //             flex-shrink: 0; // Запрещаем сжатие
+        //         }
+        //     }
+        // }
+      
+        &__content {
+            padding: 24px 17px;
+            
+            .container-sm {
+                max-width: 444px;
+                margin: 0 auto;
+                padding: 0 20px;
+            }
+        }
+
+        &__wrapper{
+            padding: 15px 69px;
+            text-align: left;
+        }
+
+        &__descr{
+            font-size: 16px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        &__subtitle{
+            font-size: 14px;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        &__services{
+            ul {
+                list-style: none;
+                padding: 0;
+                text-align: left;
+            }
+        }
+
+        &__service{
+            font-size: 14px;
+            margin-bottom: 12px;
+            padding-left: 15px;
+            
+            &::before{
+                top: 50%;
+                transform: translateY(-50%);
+                left: 0;
+                width: 8px;
+                height: 8px;
+            }
+        }
+    }
+
+    .header__item-img{
+        display: none;
+    }
 }
