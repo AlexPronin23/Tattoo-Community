@@ -181,6 +181,18 @@ export const FormForTattooMasters = () => {
                                 placeholder="email"
                   />
                                     </div>
+
+
+                            <div className="form__field">
+                                        
+                                <label className='label' htmlFor="experience">Опыт: </label>
+                            <input 
+                                className='input' 
+                                 type="text" 
+                                    id="experience"
+                                placeholder="value"
+                  />
+                                    </div>
         
                                         <div className="form__field">
                                         

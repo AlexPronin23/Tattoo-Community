@@ -44,5 +44,64 @@
     }
 
 
+}
 
+// Mobile
+
+@media (max-width:500px) {
+
+    .community{
+        padding: 24px 10px;
+        height:50%;
+        width: 100%;
+
+
+        &__title{
+
+        text-align: center;
+
+        margin-bottom: 26px;
+
+        }
+
+        &__content{
+
+        padding: 10px 98px ;
+        // text-align: center;
+        // white-space: nowrap ;
+
+        // max-width: 301px;
+        }
+
+        &__question{
+
+            font-size: 16px;
+            font-weight: 600;
+
+            margin-bottom: 20px;
+
+        }
+
+         &__anwser{
+
+            font-size: 12px;
+            font-weight: 400;
+
+             margin-bottom: 20px;
+             
+
+        &:last-of-type{
+            margin-bottom: 27px;
+        }
+
+
+
+
+         }
+
+    }
+
+
+
+    
 }
