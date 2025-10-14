@@ -36,3 +36,23 @@
 
 
 }
+
+// Mobile
+
+@media (max-width:500px) {
+
+    .card{
+          padding: 26px 31px;
+          max-width: 262px;
+    &__title{
+
+        font-size: 12px;
+        font-weight: 400;
+
+    }
+
+    }
+
+
+    
+}

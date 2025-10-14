@@ -7,9 +7,9 @@ const Card = ({src,title}) => {
 
             <div className="card__content">
 
-            <a href="#" className="card__img">
-                <img className='card__picture' src={src} alt="Picture 1" />
-            </a>
+           
+            <img className='card__picture' src={src} alt="Picture 1" />
+
 
             <h2 className="card__title">{title}</h2>
 
