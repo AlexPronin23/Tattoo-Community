@@ -49,3 +49,53 @@
     }
 
 }
+
+
+// Mobile 
+
+@media (max-width:500px) {
+
+    .tattoo-masters{
+
+        padding: 22px 18px;
+
+
+        &__title{
+
+            margin-bottom: 20px;
+        }
+
+
+         &__color-style{
+            
+            font-size: 20px;
+         }
+
+         &__tabs{
+            display: flex;
+            // flex-direction: column;
+            // white-space: nowrap;
+           
+        }
+
+
+          .button__tabs{
+            margin-right: 10px;
+            
+            font-size: 15px;
+          }
+
+        
+
+
+        &__card{
+            grid-template-columns: repeat(2,1fr);
+        }
+
+
+    }
+
+
+
+    
+}

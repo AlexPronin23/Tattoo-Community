@@ -39,6 +39,7 @@
          color: clr.$black;
 
         font-family: fnt.$accent-font ;
+        font-size: 20px;
         font-weight: 400;
         margin-bottom: 22px;
     }
@@ -54,4 +55,40 @@
 
         margin-bottom: 87px;
     }
+}
+
+// Mobile
+
+@media (max-width:500px) {
+
+  .tattoo__card{
+    width: 184px;
+
+
+    &-picture{
+      margin-bottom: 11px;
+    }
+
+    &-name{
+      font-size: 14px;
+    }
+
+    &-color{
+      font-size: 10px;
+    }
+
+    &-salon{
+      font-size: 10px;
+    }
+
+    &-style{
+      font-size: 9px;
+
+      margin-bottom: 20px;
+    }
+
+  }
+
+
+  
 }
