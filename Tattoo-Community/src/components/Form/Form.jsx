@@ -69,56 +69,129 @@ export const FormLogIn = ({switchToSignIn ,closeModal}) => {
      );
 }
 
-
 export const FormSignIn = ({ switchToLogIn, closeModal }) => {
-
-    const[activeTab,setActiveTab] = useState('tattooMasters')
-
-    const handleTab = (tab) => {
-
-        setActiveTab(tab)
-
-    } 
-    
+    const [isTattooMasters, setTattooMasters] = useState(false);
 
     return (
         <div className="modal__content__large">
             <h1 className="title form--title-signIn">Регистрация</h1>
 
-            <div className="form__content">
-                <div className="form__tabs">
-                    <button
-                         onClick={() => handleTab('tattooMasters')}
-                        className= {`form__tab ${activeTab == 'tattooMasters' ? 'active' : ''}`}
-                    >
-                        Тату мастер
-                    </button>
+            <form className="form__sign">
+                <div className="form__content form__content-signIn">
+                    
+                    <div className="form__field">
+                        <label className='label' htmlFor="name">Имя: </label>
+                        <input 
+                            className='input' 
+                            type="text" 
+                            id="name"
+                            placeholder="value"
+                        />
+                    </div>
 
-                    <button
-                   
-                      onClick={() => handleTab('users')}
-                        className= {`form__tab ${activeTab == 'users' ? 'active' : ''}`}
-                    >
-                        Пользователь
-                    </button>
-                </div>
+                    <div className="form__field">
+                        <label className='label' htmlFor="email">Email: </label>
+                        <input 
+                            className='input' 
+                            type="email" 
+                            id="emailSignIn"
+                            placeholder="email"
+                        />
+                    </div>
 
+                    <div className="form__field">
+                        <label className='label' htmlFor="password">Пароль: </label>
+                        <input 
+                            className='input' 
+                            type="password" 
+                            id="passwordSignIn"
+                            placeholder="password"
+                        />
+                    </div>
 
-                <div className="forms">
-                    {
-                        activeTab === 'tattooMasters' ? (
-                            <FormForTattooMasters/>
-                        ) :
-                            (
-                                <FormForUsers/>
-                            )
-                    }
+                    <div className="form__field">
+                        <label className='label' htmlFor="phone">Телефон: </label>
+                        <input 
+                            className='input' 
+                            type="tel" 
+                            id="phoneSignIn"
+                            placeholder="phone"
+                        />
+                    </div>
+
+                    <div className="form__field">
+                        <label className='label' htmlFor="switch"> Тату мастер? </label>
+                        <input 
+                            onChange={() => setTattooMasters(!isTattooMasters)}
+                            className='input-checkbox' 
+                            type="checkbox" 
+                            id="switchToType"
+                            checked={isTattooMasters}
+                        />
+                    </div>
+
+                    {/* Дополнительные поля для тату-мастеров */}
+                    {isTattooMasters && (
+                        <>
+                            <div className="form__field">
+                                <label className='label' htmlFor="experience">Опыт: </label>
+                                <input 
+                                    className='input' 
+                                    type="text" 
+                                    id="experience"
+                                    placeholder="Опыт работы"
+                                />
+                            </div>
+
+                            <div className="form__field">
+                                <label className='label' htmlFor="tattoo-salon">Тату салон: </label>
+                                <input 
+                                    className='input' 
+                                    type="text" 
+                                    id="tattooSalon"
+                                    placeholder="Название салона"
+                                />
+                            </div>
+
+                            <div className="form__field">
+                                <label className='label' htmlFor="color of tattoo">Цвет татуировки: </label>
+                                <select className="select" name="choise">
+                                    <option value="black">Черный</option>
+                                    <option value="colorful">Разноцветный</option>
+                                </select>
+                            </div>
+
+                            <div className="form__field">
+                                <label className='label' htmlFor="styles of tattoo">Стили: </label>
+                                <div className="form__checkbox">
+                                    <input className='input-checkbox' type="checkbox" id='checkbox1' />
+                                    <label className='label-checkbox' htmlFor="checkbox1">Олд-скул</label>
+
+                                    <input className='input-checkbox' type="checkbox" id='checkbox2' />
+                                    <label className='label-checkbox' htmlFor="checkbox2">Традиционный</label>
+
+                                    <input className='input-checkbox' type="checkbox" id='checkbox3' />
+                                    <label className='label-checkbox' htmlFor="checkbox3">Реализм</label>
+                                </div>
+                            </div>
+
+                            <div className="form__portfolio">
+                                <h1 className="title form__portfolio--title">Портфолио</h1>
+                                <div className="form__portfolio-buttons">
+                                    {[...Array(6)].map((_, index) => (
+                                        <button key={index} className="portfolio-upload-btn">
+                                            <img src={addButton} alt="Upload photo" />
+                                            <input type="file" className="portfolio-input" />
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+                        </>
+                    )}
                 </div>
 
                 <div className="form__buttons">
-
-                   <ButtonForm name = 'Зарегистрироваться'/>
-
+                    <ButtonForm name='Зарегистрироваться'/>
                     <button 
                         onClick={switchToLogIn} 
                         className='form__redirect'
@@ -126,7 +199,7 @@ export const FormSignIn = ({ switchToLogIn, closeModal }) => {
                         Уже есть аккаунт?
                     </button>
                 </div>
-            </div>
+            </form>
 
             <button 
                 type='button' 

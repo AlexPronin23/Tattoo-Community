@@ -25,3 +25,30 @@
     }
 
 }
+
+// Mobile
+
+@media (max-width:500px) {
+
+    .footer{
+        // padding: 50px 20px;
+
+        padding: 20px;
+
+        &__nav{
+
+            display: none;
+
+            // display: flex;
+            // flex-direction: column;
+            
+      }
+
+      &__phone{
+        text-align: center;
+      }
+    }
+
+
+    
+}
