@@ -21,5 +21,5 @@ const Modal = ({closeModal}) => {
         </>
     );
 }
+export default Modal
   
-export default Modal;

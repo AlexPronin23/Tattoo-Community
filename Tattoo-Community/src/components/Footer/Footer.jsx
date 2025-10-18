@@ -1,4 +1,4 @@
-import Nav from '../Nav/Nav';
+import {DesktopNav} from '../Nav/Nav';
 import './style.scss'
 const Footer = () => {
     return ( 
@@ -12,7 +12,7 @@ const Footer = () => {
 
                    <nav className="footer__nav">
 
-                    <Nav/>
+                    <DesktopNav/>
 
                    </nav>
 

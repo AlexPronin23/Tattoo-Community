@@ -3,14 +3,14 @@ import avatar from '../../assets/icon/Header/Avatar.svg'
 import burgerMenu from '../../assets/icon/Header/Burger menu.svg'
 import headerLogo from '../../assets/icon/Header/Tattoo Community.svg'
 
-import Nav from '../Nav/Nav';
+import {DesktopNav, MobileNav} from '../Nav/Nav';
 import Modal from '../Modal/Modal';
 import { useEffect, useState } from 'react';
 const Header = () => {
 
 //    const[isMobile,setMobile] = useState(false) 
-   const [open,setOpen] = useState(false)
-
+    const [isModalOpen, setIsModalOpen] = useState(false);
+   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
  
 //    useEffect(() => {
 
@@ -35,7 +35,7 @@ const Header = () => {
                 <div className="header__inner">
                     
 
-                     <button className='header__burger'>
+                     <button onClick={() => setIsMobileMenuOpen(true)} className='header__burger'>
                         <img src={burgerMenu} alt="Burger menu" />
                     </button>
 
@@ -47,14 +47,27 @@ const Header = () => {
 
 
                     <nav className="header__nav">
-
-                    <Nav/>
+                    
+                    <DesktopNav/>
 
 
                     </nav>
 
+
+
+                    <div className={`mobile ${isMobileMenuOpen ? 'open' : ''}`}>
+
+                               
+
+                        <MobileNav closeMobileNav = {() => setIsMobileMenuOpen(false)}/>
+
+
+                   
+                    </div>
+             
+
                 <div className="header__avatar">
-                    <button onClick={() => setOpen(true)}>
+                    <button onClick={() => setIsModalOpen(true)}>
                         <img src={avatar} alt="" />
                     </button>
                 </div>
@@ -63,9 +76,9 @@ const Header = () => {
 
             </div>
 
-            <div className={` modal ${open ? "open" : ''} `}>
+            <div className={` modal ${isModalOpen ? "open" : ''} `}>
 
-                <Modal closeModal = {() => setOpen(false)} />
+                <Modal closeModal = {() => setIsModalOpen(false)} />
 
             </div>
 
