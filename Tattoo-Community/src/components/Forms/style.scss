@@ -1,0 +1,202 @@
+@use './../../styles/vars.scss' as clr;
+@use './../../styles/vars.scss' as fnt;
+
+
+.forms{
+    background-color: clr.$black ;
+
+    padding: 40px 81px;
+
+
+
+    .forms__title{
+
+        text-align: center;
+
+        margin-bottom: 81px;
+    }
+
+    .form__tabs{
+
+
+    text-align: center;
+    margin-bottom: 81px;
+    display: flex;
+    align-items: center;
+    // justify-content: center;
+    // gap: 239px;
+    justify-content: space-evenly;
+   
+}
+
+.form__tab{
+
+    font-family: fnt.$accent-font;
+    font-size: 20px;
+    font-weight: 700;
+
+    position: relative;
+
+    &::after{
+
+        content: '';
+
+        position: absolute;
+
+        left: 0%;
+        top: 110%;
+
+        width: 100%;
+        height: 1px;
+
+        background-color: clr.$main-color;
+
+    }
+
+}
+
+// Active state for tab when it was click
+    .form__tab.active {
+
+        color: #0048FF ;
+
+    }
+
+    .form__tab.active::after{
+        background-color: #0048FF;
+    }
+
+    .form__title-logIn{
+        color: clr.$main-color;
+        -webkit-text-stroke: 1px #D9D9D9;
+
+        position: relative;
+
+           &::after{
+
+        content: '';
+        position: absolute;
+
+        top: 150%;
+        left: 30%;
+
+        width: 40%;
+        height: 1px;
+
+        background-color: clr.$main-color;
+    }
+
+        
+    }
+
+       .forms__content{
+            display: flex;
+            flex-direction: column;
+            gap: 31px;
+            margin-bottom: 20px ;
+            align-items: center;
+
+            // &-signIn{
+            //     margin-bottom: 60px;
+            // }
+        }
+
+        .forms__field{
+            display: flex;
+            align-items: center;
+            
+        }
+
+
+    
+        .label{
+
+            font-family: fnt.$accent-font;
+
+            color: clr.$main-color;
+
+            font-weight: 400;
+
+            margin-right: 15px;
+
+              display: block;
+
+              -webkit-text-stroke: 1px #D9D9D9;
+
+              cursor: none;
+        }
+
+        .input{
+
+            width: 251px;
+
+            background-color: clr.$main-color;
+            color: clr.$black;
+
+            border: 1px #D9D9D9 solid;
+
+            border-radius: 8px ;
+
+            padding: 12px 16px;
+
+    
+        }
+
+        .select{
+
+            width: 251px;
+
+            background-color: clr.$main-color;
+            color: clr.$black;
+
+            border: 1px #D9D9D9 solid;
+
+            border-radius: 8px ;
+
+            padding: 12px 16px;
+
+        }
+
+        .input-checkbox{
+            margin-right: 10px ;
+            
+        }
+
+        .label-checkbox{
+
+            color: clr.$black;
+
+            font-family: fnt.$accent-font;
+            font-weight: 400;
+
+            margin-right: 9px;
+            position: relative;
+            
+            &::after{
+
+                content: '';
+                position: absolute;
+
+                left: 90%;
+                top: 50%;
+
+                width: 30px;
+                height: 1px;
+
+                background-color: clr.$black;
+
+                transform:rotate(90deg);
+
+            }
+
+        }
+
+            .forms__buttons{
+
+          text-align: center;
+       
+
+        }
+
+        
+}

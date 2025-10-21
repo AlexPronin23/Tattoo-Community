@@ -5,12 +5,18 @@ import headerLogo from '../../assets/icon/Header/Tattoo Community.svg'
 
 import {DesktopNav, MobileNav} from '../Nav/Nav';
 import Modal from '../Modal/Modal';
-import { useEffect, useState } from 'react';
+import {useState } from 'react';
+
+import { useScroll } from '../Context/Scroll';
+
 const Header = () => {
 
 //    const[isMobile,setMobile] = useState(false) 
     const [isModalOpen, setIsModalOpen] = useState(false);
    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+
+   const{scrollToForms} = useScroll()
  
 //    useEffect(() => {
 
@@ -67,7 +73,7 @@ const Header = () => {
              
 
                 <div className="header__avatar">
-                    <button onClick={() => setIsModalOpen(true)}>
+                    <button onClick={scrollToForms}>
                         <img src={avatar} alt="" />
                     </button>
                 </div>

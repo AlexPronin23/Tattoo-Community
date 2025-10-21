@@ -1,4 +1,5 @@
 import Community from "../Community/Community";
+import Forms from "../Forms/Forms";
 import Services from "../Services/Services";
 import TattooMasters from "../TattooMasters/TattooMasters";
 
@@ -10,6 +11,7 @@ const Main = () => {
             <Community/>
             <Services/>
             <TattooMasters/>
+            <Forms/>
 
         </main>
      );

@@ -1,15 +1,15 @@
 import Footer from "./Footer/Footer"
 import Header from "./Header/Header"
 import Main from "./Main/Main"
+import { ScrollProvider } from './Context/Scroll'// ваш контекст
 
 function App() {
-
   return (
-    <>
-    <Header/>
-    <Main/>
-    <Footer/>
-    </>
+    <ScrollProvider>
+      <Header/>
+      <Main/>   {/* Здесь находится Forms */}
+      <Footer/>
+    </ScrollProvider>
   )
 }
 
