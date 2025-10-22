@@ -4,7 +4,7 @@ import burgerMenu from '../../assets/icon/Header/Burger menu.svg'
 import headerLogo from '../../assets/icon/Header/Tattoo Community.svg'
 
 import {DesktopNav, MobileNav} from '../Nav/Nav';
-import Modal from '../Modal/Modal';
+// import Modal from '../Modal/Modal';
 import {useState } from 'react';
 
 import { useScroll } from '../Context/Scroll';
@@ -82,11 +82,11 @@ const Header = () => {
 
             </div>
 
-            <div className={` modal ${isModalOpen ? "open" : ''} `}>
+            {/* <div className={` modal ${isModalOpen ? "open" : ''} `}>
 
                 <Modal closeModal = {() => setIsModalOpen(false)} />
 
-            </div>
+            </div> */}
 
            <div className="header__content">
 
