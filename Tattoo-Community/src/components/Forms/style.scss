@@ -16,7 +16,7 @@
         margin-bottom: 81px;
     }
 
-    .form__tabs{
+    .forms__tabs{
 
 
     text-align: center;
@@ -29,7 +29,7 @@
    
 }
 
-.form__tab{
+.forms__tab{
 
     font-family: fnt.$accent-font;
     font-size: 20px;
@@ -56,13 +56,13 @@
 }
 
 // Active state for tab when it was click
-    .form__tab.active {
+    .forms__tab.active {
 
         color: #0048FF ;
 
     }
 
-    .form__tab.active::after{
+    .forms__tab.active::after{
         background-color: #0048FF;
     }
 
@@ -203,7 +203,7 @@
 
         }
 
-        .form__portfolio--title{
+        .forms__portfolio--title{
 
     text-align: center;
 
@@ -212,7 +212,7 @@
 
 }
 
-.form__checkbox{
+.forms__checkbox{
     display: flex;
     gap: 10px;
     white-space: nowrap;
@@ -220,28 +220,32 @@
 }
 
 
-// Mobile version
-.form__portfolio-buttons {
+.forms__portfolio-buttons {
 
-    display: flex;
-    gap: 50px;
-    justify-content: center;
+   display:grid ;
+   grid-template-columns: repeat(6,1fr);
+   gap: 20px;
+
+   margin-bottom: 50px;
     
 }
 
 .portfolio-upload-btn {
     position: relative;
-    width: 100px;
-    height: 100px;
+    width: 100%;
     cursor: pointer;
+
+    aspect-ratio: 1/1; // Сохраняем квадратную форму
+    max-width: 100px;
+    max-height: 100px;
 
     &:hover {
         border-color: clr.$black;
     }
 
     // img {
-    //     width: 50px;
-    //     height: 50px;
+    //     width: 150px;
+    //     height: 00px;
     // }
 }
 
@@ -257,3 +261,89 @@
 
         
 }
+
+// Mobile version
+
+@media (max-width: 500px) {
+    .forms {
+        padding: 20px 15px;
+        
+        .forms__title {
+            margin-bottom: 40px;
+            // font-size: 24px;
+        }
+        
+        .forms__tabs {
+            margin-bottom: 40px;
+            gap: 20px;
+        }
+        
+        .forms__tab {
+            font-size: 16px;
+        }
+        
+        .forms__title-form {
+            margin-bottom: 50px;
+            font-size: 20px;
+            
+            &::after {
+                left: 20%;
+                width: 60%;
+            }
+        }
+        
+        .forms__content {
+            gap: 20px;
+        }
+        
+        .forms__field {
+            flex-direction: column;
+            align-items: flex-start;
+            width: 100%;
+            max-width: 300px;
+        }
+        
+        .label {
+            // margin-right: 0;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .input, .select {
+            width: 100%;
+            max-width: 300px;
+        }
+        
+        .forms__portfolio-buttons {
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            justify-items: center;
+        }
+        
+        .portfolio-upload-btn {
+            max-width: 80px;
+            max-height: 80px;
+        }
+        
+        .forms__checkbox {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+            white-space: normal;
+        }
+        
+        .label-checkbox {
+            font-size: 12px;
+            margin-right: 0;
+            
+            &::after {
+                display: none;
+            }
+        }
+        
+        .forms__buttons {
+            margin-top: 30px;
+        }
+    }
+}
+

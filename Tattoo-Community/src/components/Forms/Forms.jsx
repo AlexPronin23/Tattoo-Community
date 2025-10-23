@@ -35,10 +35,10 @@ const Forms = () => {
 
                 <h1 className="title forms__title">Форма</h1>
 
-                <div className="form__tabs">
+                <div className="forms__tabs">
 
-                    <button onClick={() => handleForms('logIn')} className={`form__tab ${switchToForm === "logIn" ? 'active' : ''}`}>Войти</button>
-                    <button  onClick={() =>  handleForms('signIn')} className={`form__tab ${switchToForm === "signIn" ? 'active' : ''}`}>Регистрация</button>
+                    <button onClick={() => handleForms('logIn')} className={`forms__tab ${switchToForm === "logIn" ? 'active' : ''}`}>Войти</button>
+                    <button  onClick={() =>  handleForms('signIn')} className={`forms__tab ${switchToForm === "signIn" ? 'active' : ''}`}>Регистрация</button>
 
                 </div>
 
@@ -93,10 +93,10 @@ const Forms = () => {
 
                       <h1 className="title forms__title-form">Регистрация</h1>
                     
-                                <form className="form__sign">
+                                <form className="forms__sign">
                                     <div className="forms__content forms__content-signIn">
                                         
-                                        <div className="form__field">
+                                        <div className="forms__field">
                                             <label className='label' htmlFor="name">Имя: </label>
                                             <input 
                                                 className='input' 
@@ -106,7 +106,7 @@ const Forms = () => {
                                             />
                                         </div>
                     
-                                        <div className="form__field">
+                                        <div className="forms__field">
                                             <label className='label' htmlFor="email">Email: </label>
                                             <input 
                                                 className='input' 
@@ -116,7 +116,7 @@ const Forms = () => {
                                             />
                                         </div>
                     
-                                        <div className="form__field">
+                                        <div className="forms__field">
                                             <label className='label' htmlFor="password">Пароль: </label>
                                             <input 
                                                 className='input' 
@@ -126,7 +126,7 @@ const Forms = () => {
                                             />
                                         </div>
                     
-                                        <div className="form__field">
+                                        <div className="forms__field">
                                             <label className='label' htmlFor="phone">Телефон: </label>
                                             <input 
                                                 className='input' 
@@ -136,7 +136,7 @@ const Forms = () => {
                                             />
                                         </div>
                     
-                                        <div className="form__field">
+                                        <div className="forms__field">
                                             <label className='label' htmlFor="switch"> Тату мастер? </label>
                                             <input 
                                                 onChange={() => setTattooMasters(!isTattooMasters)}
@@ -150,7 +150,7 @@ const Forms = () => {
                                         {/* Дополнительные поля для тату-мастеров */}
                                         {isTattooMasters && (
                                             <>
-                                                <div className="form__field">
+                                                <div className="forms__field">
                                                     <label className='label' htmlFor="experience">Опыт: </label>
                                                     <input 
                                                         className='input' 
@@ -160,7 +160,7 @@ const Forms = () => {
                                                     />
                                                 </div>
                     
-                                                <div className="form__field">
+                                                <div className="forms__field">
                                                     <label className='label' htmlFor="tattoo-salon">Тату салон: </label>
                                                     <input 
                                                         className='input' 
@@ -170,7 +170,7 @@ const Forms = () => {
                                                     />
                                                 </div>
                     
-                                                <div className="form__field">
+                                                <div className="forms__field">
                                                     <label className='label' htmlFor="color of tattoo">Цвет татуировки: </label>
                                                     <select className="select" name="choise">
                                                         <option value="black">Черный</option>
@@ -178,7 +178,7 @@ const Forms = () => {
                                                     </select>
                                                 </div>
                     
-                                                <div className="form__field">
+                                                <div className="forms__field">
                                                     <label className='label' htmlFor="styles of tattoo">Стили: </label>
                                                     <div className="form__checkbox">
                                                         <input className='input-checkbox' type="checkbox" id='checkbox1' />
@@ -192,9 +192,9 @@ const Forms = () => {
                                                     </div>
                                                 </div>
                     
-                                                <div className="form__portfolio">
-                                                    <h1 className="title form__portfolio--title">Портфолио</h1>
-                                                    <div className="form__portfolio-buttons">
+                                                <div className="forms__portfolio">
+                                                    <h1 className="title forms__portfolio--title">Портфолио</h1>
+                                                    <div className="forms__portfolio-buttons">
                                                         {[...Array(6)].map((_, index) => (
                                                             <button key={index} className="portfolio-upload-btn">
                                                                 <img src={addButton} alt="Upload photo" />
@@ -207,7 +207,7 @@ const Forms = () => {
                                         )}
                                     </div>
                     
-                                    <div className="form__buttons">
+                                    <div className="forms__buttons">
                                         <ButtonForm name='Зарегистрироваться'/>
                                     
                                     </div>
