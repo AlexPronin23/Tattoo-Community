@@ -1,8 +1,65 @@
 import TattooMastersCard from '../TattooMastersCard/TattooMastersCard';
 import './style.scss'
-import pic1 from '../../assets/img/Main/TattooMasters/pic1.png'
+// import pic1 from '../../assets/img/Main/TattooMasters/pic1.png'
 import  { ButtonTabs } from '../Buttons/Buttons';
+import { useEffect, useState } from 'react';
 const TattooMasters = () => {
+
+    // Запрос к серверу
+
+    const [usersData,setUsersData] = useState([])
+   const [masterData,setMasters] = useState([])
+   const [styles, setStyles] = useState([])
+   const [filter, setFilter] = useState('')
+
+
+ 
+    useEffect(() => {
+        Promise.all([
+            fetch('http://localhost:3000/users').then(res => res.json()),
+            fetch('http://localhost:3000/masters').then(res => res.json()),
+            fetch('http://localhost:3000/styles').then(res => res.json())
+        ]).then(([usersData, mastersData, styles]) => {
+            setUsersData(usersData);
+            setMasters(mastersData);
+            setStyles(styles);
+        });
+    }, []);
+
+
+// const filterToSwitch = () => {
+//     switch (filter) {
+//         case "black":
+//             return data.filter(data => data.isColored === "false")
+        
+//         case "colorful":
+//             return data.filter(data => data.isColored === "true")
+        
+//         case "all":
+
+//        default :
+//        return data
+//     }
+// }
+
+
+const combinatedData = masterData.map(master => {
+    const user = usersData.find(u => u.user_id === master.user_id)
+    return {
+        ...master,
+        first_name:user?.first_name || 'Неизвестно'
+    }
+})
+
+const filteredData = combinatedData.filter(master => {
+    if(filter === 'black') return master.isColored === "false";
+    if(filter === 'colorful') return master.isColored === "true";
+    return true
+})
+
+
+    
+
     return ( 
         <section className="tattoo-masters">
 
@@ -19,20 +76,30 @@ const TattooMasters = () => {
             <div className="tattoo-masters__tabs">
 
 
-                <ButtonTabs name =" Показать всех" dataTab = 'all'/>
-                <ButtonTabs name =" Черный" dataTab = 'black'/>
-                <ButtonTabs name =" Разноцветный" dataTab = 'colorful'/>
+                
+                <ButtonTabs switchColor = {() => setFilter('all')} name =" Показать всех" />
+                <ButtonTabs switchColor = {() => setFilter('black')} name =" Черный"  />
+                <ButtonTabs switchColor = {() => setFilter('colorful')} name =" Разноцветный" />
 
     
             </div>
 
             <div className="tattoo-masters__card">
+                        {filteredData.map(master => {
 
-                <TattooMastersCard src={pic1} name='Имя тату мастера' salon = 'Тату салон:' color='Цвет татуировок::' style = 'Стиль тату мастера'/>
-                <TattooMastersCard src={pic1} name='Имя тату мастера' salon = 'Тату салон:' color='Цвет татуировок:' style = 'Стиль тату мастера'/>
-                <TattooMastersCard src={pic1} name='Имя тату мастера' salon = 'Тату салон:' color='Цвет татуировок:' style = 'Стиль тату мастера'/>
+                            const masterStyle = styles
+                                .filter(style => style.user_id === master.user_id).map(style => style.name).join(',');
 
-            </div>
+                            return (
+                                <TattooMastersCard 
+                                    key={master.user_id} 
+                                    {...master} 
+                                    src={master.image} 
+                                    style={masterStyle} // передаем строку
+                                />
+                            );
+                        })}
+                    </div>
 
             </div>
 

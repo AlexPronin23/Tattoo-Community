@@ -5,18 +5,18 @@ export const Button = ({name}) => {
     );
 }
 
-export const ButtonTabs = ({name, dataTabs}) => {
+export const ButtonTabs = ({name, switchColor}) => {
 
     return (
-        <button  className="button button__tabs" data-tabs-color = {dataTabs}>{name}</button>
+        <button onClick={() => switchColor()} className="button button__tabs">{name}</button>
     )
 
 }
 
-export const ButtonForm = ({name}) => {
+export const ButtonForm = ({type,name}) => {
     return (
 
-    <button className='button form__button'>{name}</button>
+    <button className='button form__button' type={type}>{name}</button>
 
     )
 }
