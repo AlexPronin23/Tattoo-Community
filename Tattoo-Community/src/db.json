@@ -1,0 +1,72 @@
+{
+  "users": [
+    {
+      "user_id": 1,
+      "first_name": "Иван",
+      "last_name": "Иванов",
+      "email": "ivan@mail.com",
+      "password": "123456",
+      "phone": "+6406464434",
+      "status": "false"
+    },
+    {
+      "user_id": 2,
+      "first_name": "Александр",
+      "last_name": "Пронин",
+      "email": "alex@mail.com",
+      "password": "123456",
+      "phone": "+6406464434",
+      "status": "true"
+    },
+    {
+      "user_id": 3,
+      "first_name": "Никита",
+      "last_name": "Сальников",
+      "email": "nikita@mail.com",
+      "password": "123456",
+      "phone": "+6406464434",
+      "status": "true"
+    }
+
+  ],
+  "masters": [
+    {
+      "user_id": 2,
+      "image": "/images/pic1.png",
+      "salon": "Katana",
+      "experience": "5",
+      "isColored": "true"
+    },
+    {
+      "user_id": 3,
+      "image": "/images/pic1.png",
+      "salon": "Katana",
+      "experience": "1",
+      "isColored": "false"
+    },
+    {
+      "id": "f3a5",
+      "salon": "Avangers",
+      "experience": "5",
+      "isColored": "true",
+      "image": "/images/pic1.png"
+    }
+  ],
+  "styles": [
+    {
+      "style_id": 1,
+      "user_id": 2,
+      "name": "CyberPank"
+    },
+    {
+      "style_id": 2,
+      "user_id": 2,
+      "name": "Old"
+    },
+    {
+      "style_id": 3,
+      "user_id": 3,
+      "name": "CyberPank"
+    }
+  ]
+}
